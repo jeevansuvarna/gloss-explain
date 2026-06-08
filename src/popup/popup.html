@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Explain</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- First-run onboarding -->
+  <div id="onboarding-view" class="popup popup--onboarding" hidden>
+    <div class="popup__header">
+      <span class="popup__icon" aria-hidden="true">✨</span>
+      <h1 class="popup__title">Welcome to Text Explain</h1>
+    </div>
+
+    <p class="popup__description">
+      Highlight any text on a webpage and get a clear explanation powered by Chrome's built-in AI — free and private.
+    </p>
+
+    <div class="popup__privacy">
+      <h2 class="popup__privacy-title">Your privacy</h2>
+      <ul>
+        <li>Only the text you select is processed</li>
+        <li>AI runs locally on your device via Gemini Nano</li>
+        <li>Nothing is sent to external servers</li>
+        <li>History is stored only on this device</li>
+      </ul>
+    </div>
+
+    <label class="popup__field">
+      <span class="popup__label">Default explanation mode</span>
+      <select id="onboarding-mode" class="popup__select"></select>
+    </label>
+
+    <button id="onboarding-start" class="popup__button">Get started</button>
+  </div>
+
+  <!-- Main popup -->
+  <div id="main-view" class="popup">
+
+    <div class="popup__header">
+      <span class="popup__icon" aria-hidden="true">✨</span>
+      <h1 class="popup__title">Text Explain</h1>
+    </div>
+
+    <p class="popup__description">
+      Select text on any page and click the floating button — or press
+      <kbd id="shortcut-label">Ctrl+Shift+E</kbd>.
+    </p>
+
+    <div id="ai-status-card" class="popup__status-card">
+      <div class="popup__status-row">
+        <span class="popup__status-dot" id="ai-status-dot"></span>
+        <span id="ai-status-text" class="popup__status-value">Checking AI…</span>
+      </div>
+      <p id="ai-status-hint" class="popup__status-hint" hidden></p>
+    </div>
+
+    <section class="popup__settings">
+      <h2 class="popup__settings-title">Settings</h2>
+
+      <label class="popup__field">
+        <span class="popup__label">Default mode</span>
+        <select id="default-mode" class="popup__select"></select>
+      </label>
+
+      <label class="popup__field">
+        <span class="popup__label">Detail level</span>
+        <select id="detail-level" class="popup__select">
+          <option value="brief">Brief</option>
+          <option value="medium">Medium</option>
+          <option value="detailed">Detailed</option>
+        </select>
+      </label>
+
+      <label class="popup__checkbox-field">
+        <input type="checkbox" id="include-context" checked>
+        <span>Include surrounding paragraph for context</span>
+      </label>
+
+      <label class="popup__checkbox-field">
+        <input type="checkbox" id="show-fab" checked>
+        <span>Show floating button on text selection</span>
+      </label>
+
+      <p id="save-status" class="popup__save-status" hidden>Saved</p>
+    </section>
+
+    <section class="popup__history">
+      <div class="popup__history-header">
+        <h2 class="popup__settings-title">Recent explanations</h2>
+        <button id="clear-history" class="popup__link-button" type="button">Clear</button>
+      </div>
+      <ul id="history-list" class="popup__history-list" aria-live="polite"></ul>
+      <p id="history-empty" class="popup__history-empty">No explanations yet.</p>
+    </section>
+
+    <details class="popup__details" id="setup-details">
+      <summary>Having trouble?</summary>
+      <ul>
+        <li>Use <strong>Chrome 148+</strong> on Windows, macOS, or Linux</li>
+        <li>On first use, Chrome downloads the AI model automatically (~2–4 GB)</li>
+        <li>Your device needs ~22 GB free disk space and 16 GB RAM</li>
+        <li>
+          If the model never downloads, visit
+          <code>chrome://components</code> and update
+          <em>Optimization Guide On Device Model</em>
+        </li>
+      </ul>
+    </details>
+
+  </div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
